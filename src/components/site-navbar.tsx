@@ -1,11 +1,11 @@
-"use client"
+"use client";
 
-import Image from "next/image"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { Menu, User } from "lucide-react"
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, User } from "lucide-react";
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetClose,
@@ -13,20 +13,20 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/components/ui/sheet"
-import { cn } from "cn"
+} from "@/components/ui/sheet";
+import { cn } from "cn";
 
 const links = [
   { label: "Home", href: "/" },
   { label: "Destinations", href: "/destinations" },
+  { label: "Add Destination", href: "/add-destination" },
   { label: "My Bookings", href: "/bookings" },
-  { label: "Admin", href: "/admin" },
-]
+];
 
 export function SiteNavbar() {
-  const pathname = usePathname()
+  const pathname = usePathname();
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href)
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
     <header className="relative z-20 w-full bg-white">
@@ -60,7 +60,7 @@ export function SiteNavbar() {
                           "rounded-md px-3 py-2 text-sm transition-colors",
                           isActive(link.href)
                             ? "bg-brand/10 text-brand"
-                            : "text-neutral-700 hover:bg-neutral-100"
+                            : "text-neutral-700 hover:bg-neutral-100",
                         )}
                       />
                     }
@@ -114,7 +114,7 @@ export function SiteNavbar() {
                   "rounded-md px-3 py-2 text-sm transition-colors",
                   isActive(link.href)
                     ? "bg-brand/10 text-brand"
-                    : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900"
+                    : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900",
                 )}
               >
                 {link.label}
@@ -167,5 +167,5 @@ export function SiteNavbar() {
         </div>
       </div>
     </header>
-  )
+  );
 }
