@@ -94,7 +94,7 @@ export function SiteNavbar() {
                 <SheetClose
                   render={
                     <Link
-                      href="/signup"
+                      href="/sign-up"
                       className="rounded-md px-3 py-2 text-sm font-semibold text-neutral-900 hover:bg-neutral-100"
                     />
                   }
@@ -158,7 +158,7 @@ export function SiteNavbar() {
               Login
             </Link>
             <Link
-              href="/signup"
+              href="/sign-up"
               className="rounded-md px-3 py-2 text-sm font-semibold text-neutral-900 transition-colors hover:text-brand"
             >
               Sign Up
