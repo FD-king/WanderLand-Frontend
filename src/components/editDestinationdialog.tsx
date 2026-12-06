@@ -77,7 +77,6 @@ const EditDestinationDialog = ({ destination }: EditDestinationDialogProps) => {
             mode="edit"
             destination={destination}
             onSubmit={handleSubmit}
-            onCancel={() => setOpen(false)}
           />
         </div>
       </DialogContent>

@@ -1,8 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
-import { Save, Trash2 } from "lucide-react";
+import { Save } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,8 +36,6 @@ interface TravelPackageFormProps {
   mode: "add" | "edit";
   destination?: Partial<TravelPackageFormValues>;
   onSubmit: (values: TravelPackageFormValues) => void | Promise<void>;
-  onCancel?: () => void;
-  cancelHref?: string;
   submitLabel?: string;
   className?: string;
 }
@@ -47,8 +44,6 @@ const TravelPackageForm = ({
   mode,
   destination,
   onSubmit,
-  onCancel,
-  cancelHref = "/destinations",
   submitLabel,
   className,
 }: TravelPackageFormProps) => {
@@ -67,7 +62,9 @@ const TravelPackageForm = ({
     const values: TravelPackageFormValues = {
       destinationName: String(data.destinationName ?? ""),
       country: String(data.country ?? ""),
-      category: String(data.category ?? "") as TravelPackageFormValues["category"],
+      category: String(
+        data.category ?? "",
+      ) as TravelPackageFormValues["category"],
       price: Number(data.price) || 0,
       duration: String(data.duration ?? ""),
       departureDate: String(data.departureDate ?? ""),
@@ -211,35 +208,14 @@ const TravelPackageForm = ({
       </div>
 
       <div className="flex justify-end gap-3 pt-2">
-        {onCancel ? (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onCancel}
-            className="h-9 gap-2 rounded-[2px] border-red-300 px-4 text-[13px] font-medium text-red-500 hover:bg-red-50 hover:text-red-500"
-          >
-            <Trash2 className="size-4" />
-            Cancel
-          </Button>
-        ) : (
-          <Button
-            nativeButton={false}
-            variant="outline"
-            render={<Link href={cancelHref} />}
-            className="h-9 gap-2 rounded-[2px] border-red-300 px-4 text-[13px] font-medium text-red-500 hover:bg-red-50 hover:text-red-500"
-          >
-            <Trash2 className="size-4" />
-            Cancel
-          </Button>
-        )}
-
         <Button
           type="submit"
           disabled={isSubmitting}
           className="h-9 gap-2 rounded-[2px] bg-brand px-4 text-[13px] font-medium text-white hover:bg-brand/90"
         >
           <Save className="size-4" />
-          {submitLabel ?? (mode === "edit" ? "Save Changes" : "Add Travel Package")}
+          {submitLabel ??
+            (mode === "edit" ? "Save Changes" : "Add Travel Package")}
         </Button>
       </div>
     </form>
