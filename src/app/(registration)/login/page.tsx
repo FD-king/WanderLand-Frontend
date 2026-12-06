@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { authClient } from "@/lib/auth-client";
 
 const fieldClass =
   "h-10 rounded-[2px] border-neutral-200 bg-[#F8FAFC] pl-10 text-sm text-neutral-900 shadow-none placeholder:text-neutral-400 focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-brand/20";
@@ -15,14 +16,26 @@ const iconClass =
   "pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-neutral-400";
 
 const LoginPage = () => {
-  const handleSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const data = Object.fromEntries(
       new FormData(event.currentTarget).entries(),
-    );
+    ) as {
+      email: string;
+      password: string;
+    };
 
-    console.log("form data:", data);
+    const { email, password } = data;
+
+    const { data: resData, error } = await authClient.signIn.email({
+      email,
+      password,
+      callbackURL: "/",
+    });
+
+    console.log("form data:", resData);
+    console.log("form data error:", error);
   };
 
   return (

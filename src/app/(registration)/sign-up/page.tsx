@@ -6,6 +6,7 @@ import { Lock, Mail, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { authClient } from "@/lib/auth-client";
 
 const fieldClass =
   "h-10 rounded-[2px] border-neutral-200 bg-[#F8FAFC] pl-10 text-sm text-neutral-900 shadow-none placeholder:text-neutral-400 focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-brand/20";
@@ -14,14 +15,33 @@ const iconClass =
   "pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-neutral-400";
 
 const SignUpPage = () => {
-  const handleSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const data = Object.fromEntries(
       new FormData(event.currentTarget).entries(),
-    );
+    ) as {
+      name: string;
+      email: string;
+      password: string;
+      confirmPassword: string;
+    };
 
-    console.log("form data:", data);
+    const { name, email, password, confirmPassword } = data;
+
+    if (password !== confirmPassword) {
+      alert("Passwords do not match");
+      return;
+    }
+
+    const { data: resData, error } = await authClient.signUp.email({
+      name,
+      email,
+      password,
+    });
+
+    console.log("form data:", resData);
+    console.log("form data error:", error);
   };
 
   return (
@@ -40,7 +60,7 @@ const SignUpPage = () => {
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <div>
               <Label
-                htmlFor="full-name"
+                htmlFor="name"
                 className="text-[13px] font-medium text-neutral-900"
               >
                 Full Name
@@ -48,8 +68,8 @@ const SignUpPage = () => {
               <div className="relative mt-2">
                 <User className={iconClass} />
                 <Input
-                  id="full-name"
-                  name="fullName"
+                  id="name"
+                  name="name"
                   placeholder="Enter your name"
                   autoComplete="name"
                   className={fieldClass}
