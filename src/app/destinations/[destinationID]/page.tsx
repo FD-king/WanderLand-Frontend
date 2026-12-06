@@ -13,6 +13,7 @@ import EditDestinationdialog from "@/components/editDestinationdialog";
 
 import { Button } from "@/components/ui/button";
 import { IDestination } from "@/types/destinationsType";
+import DeleteDestinationDialog from "@/components/deleteDestinationDialog";
 
 const formatDate = (value: string) => {
   const date = new Date(`${value}T00:00:00Z`);
@@ -71,15 +72,7 @@ const DetailDestinationPage = async ({
           <div className="flex items-center gap-3">
             <EditDestinationdialog destination={destination} />
 
-            <Button
-              nativeButton={false}
-              variant="outline"
-              render={<Link href="/destinations" />}
-              className="h-9 gap-2 rounded-[2px] border-red-300 px-4 text-[13px] font-medium text-red-500 hover:bg-red-50 hover:text-red-500"
-            >
-              <X className="size-4" />
-              Cancel
-            </Button>
+            <DeleteDestinationDialog destination={destination} />
           </div>
         </div>
 
