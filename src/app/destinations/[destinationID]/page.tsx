@@ -7,9 +7,9 @@ import {
   Calendar,
   Check,
   MapPin,
-  Pencil,
   X,
 } from "lucide-react";
+import EditDestinationdialog from "@/components/editDestinationdialog";
 
 import { Button } from "@/components/ui/button";
 import { IDestination } from "@/types/destinationsType";
@@ -69,15 +69,8 @@ const DetailDestinationPage = async ({
           </Link>
 
           <div className="flex items-center gap-3">
-            <Button
-              nativeButton={false}
-              variant="outline"
-              render={<Link href={`/destinations/${destination._id}/edit`} />}
-              className="h-9 gap-2 rounded-[2px] border-neutral-200 px-4 text-[13px] font-medium text-neutral-900 hover:bg-neutral-50"
-            >
-              <Pencil className="size-4" />
-              Edit
-            </Button>
+            <EditDestinationdialog destination={destination} />
+
             <Button
               nativeButton={false}
               variant="outline"
