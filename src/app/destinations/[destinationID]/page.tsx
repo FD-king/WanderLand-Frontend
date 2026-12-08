@@ -1,19 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Calendar,
-  Check,
-  MapPin,
-  X,
-} from "lucide-react";
+import { ArrowLeft, Calendar, Check, MapPin } from "lucide-react";
 import EditDestinationdialog from "@/components/editDestinationdialog";
 
-import { Button } from "@/components/ui/button";
 import { IDestination } from "@/types/destinationsType";
 import DeleteDestinationDialog from "@/components/deleteDestinationDialog";
+import BookingSection from "@/components/Booking";
 
 const formatDate = (value: string) => {
   const date = new Date(`${value}T00:00:00Z`);
@@ -156,41 +149,7 @@ const DetailDestinationPage = async ({
             </ul>
           </div>
 
-          <aside className="h-fit border border-neutral-200 bg-white p-6 shadow-sm lg:sticky lg:top-8">
-            <p className="text-sm text-neutral-500">Starting from</p>
-            <p className="mt-1 font-heading text-[40px] leading-none font-light text-brand">
-              ${displayPrice}
-            </p>
-            <p className="mt-1 text-xs text-neutral-500">per person</p>
-
-            <div className="mt-6 rounded-[2px] bg-[#F8FAFC] px-3 py-3 text-sm text-neutral-900">
-              {formatDate(destination.departureDate)}
-            </div>
-
-            <Button
-              nativeButton={false}
-              render={<Link href="/bookings" />}
-              className="mt-4 h-11 w-full gap-2 rounded-[2px] bg-brand text-[13px] font-semibold text-white hover:bg-brand/90"
-            >
-              Book Now
-              <ArrowRight className="size-4" />
-            </Button>
-
-            <ul className="mt-5 space-y-2.5 text-xs text-neutral-600">
-              <li className="flex items-center gap-2">
-                <Check className="size-3.5 text-brand" />
-                {destination.category} trip
-              </li>
-              <li className="flex items-center gap-2">
-                <Check className="size-3.5 text-brand" />
-                {destination.duration}
-              </li>
-              <li className="flex items-center gap-2">
-                <Check className="size-3.5 text-brand" />
-                Departure on {formatDate(destination.departureDate)}
-              </li>
-            </ul>
-          </aside>
+          <BookingSection destination={destination} />
         </div>
       </div>
     </section>

@@ -15,18 +15,23 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "cn";
+import { AvatarDropdown } from "./avater";
+import { authClient } from "@/lib/auth-client";
 
 const links = [
   { label: "Home", href: "/" },
   { label: "Destinations", href: "/destinations" },
   { label: "Add Destination", href: "/add-destination" },
-  { label: "My Bookings", href: "/bookings" },
+  { label: "My Bookings", href: "/my-bookings" },
 ];
 
 export function SiteNavbar() {
   const pathname = usePathname();
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+  const { data: session, error } = authClient.useSession();
+  const user = session?.user;
 
   return (
     <header className="relative z-20 w-full bg-white">
@@ -81,26 +86,30 @@ export function SiteNavbar() {
                   <User className="size-4" />
                   Profile
                 </SheetClose>
-                <SheetClose
-                  render={
-                    <Link
-                      href="/login"
-                      className="rounded-md px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-100"
-                    />
-                  }
-                >
-                  Login
-                </SheetClose>
-                <SheetClose
-                  render={
-                    <Link
-                      href="/sign-up"
-                      className="rounded-md px-3 py-2 text-sm font-semibold text-neutral-900 hover:bg-neutral-100"
-                    />
-                  }
-                >
-                  Sign Up
-                </SheetClose>
+                {!user && (
+                  <>
+                    <SheetClose
+                      render={
+                        <Link
+                          href="/login"
+                          className="rounded-md px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-100"
+                        />
+                      }
+                    >
+                      Login
+                    </SheetClose>
+                    <SheetClose
+                      render={
+                        <Link
+                          href="/sign-up"
+                          className="rounded-md px-3 py-2 text-sm font-semibold text-neutral-900 hover:bg-neutral-100"
+                        />
+                      }
+                    >
+                      Sign Up
+                    </SheetClose>
+                  </>
+                )}
               </div>
             </SheetContent>
           </Sheet>
@@ -135,35 +144,48 @@ export function SiteNavbar() {
         </Link>
 
         <div className="flex items-center justify-end gap-1 sm:gap-2">
-          <Link
-            href="/profile"
-            aria-label="Profile"
-            className="flex items-center text-neutral-700 transition-colors hover:text-brand lg:hidden"
-          >
-            <User className="size-5" />
-          </Link>
-
-          <div className="hidden items-center gap-1 sm:gap-2 lg:flex">
-            <Link
-              href="/profile"
-              className="flex items-center gap-1.5 rounded-md px-3 py-2 text-sm text-neutral-700 transition-colors hover:text-brand"
-            >
-              <User className="size-4" />
-              Profile
-            </Link>
-            <Link
-              href="/login"
-              className="rounded-md px-3 py-2 text-sm text-neutral-700 transition-colors hover:text-brand"
-            >
-              Login
-            </Link>
-            <Link
-              href="/sign-up"
-              className="rounded-md px-3 py-2 text-sm font-semibold text-neutral-900 transition-colors hover:text-brand"
-            >
-              Sign Up
-            </Link>
-          </div>
+          {user ? (
+            <>
+              <div className="flex items-center gap-1 sm:gap-2 lg:hidden">
+                <AvatarDropdown user={user} />
+              </div>
+              <div className="hidden items-center gap-1 sm:gap-2 lg:flex">
+                <h2> {user.name} </h2>
+                <AvatarDropdown user={user} />
+              </div>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/profile"
+                aria-label="Profile"
+                className="flex items-center text-neutral-700 transition-colors hover:text-brand lg:hidden"
+              >
+                <User className="size-5" />
+              </Link>
+              <div className="hidden items-center gap-1 sm:gap-2 lg:flex">
+                <Link
+                  href="/profile"
+                  className="flex items-center gap-1.5 rounded-md px-3 py-2 text-sm text-neutral-700 transition-colors hover:text-brand"
+                >
+                  <User className="size-4" />
+                  Profile
+                </Link>
+                <Link
+                  href="/login"
+                  className="rounded-md px-3 py-2 text-sm text-neutral-700 transition-colors hover:text-brand"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/sign-up"
+                  className="rounded-md px-3 py-2 text-sm font-semibold text-neutral-900 transition-colors hover:text-brand"
+                >
+                  Sign Up
+                </Link>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </header>

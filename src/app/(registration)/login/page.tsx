@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Lock, Mail } from "lucide-react";
+import { useState } from "react";
+import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -16,6 +17,9 @@ const iconClass =
   "pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-neutral-400";
 
 const LoginPage = () => {
+  const [rememberMe, setRememberMe] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
   const handleSubmit = async (event: React.SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -32,6 +36,7 @@ const LoginPage = () => {
       email,
       password,
       callbackURL: "/",
+      rememberMe,
     });
 
     console.log("form data:", resData);
@@ -84,11 +89,23 @@ const LoginPage = () => {
                 <Input
                   id="password"
                   name="password"
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   placeholder="Enter your password"
                   autoComplete="current-password"
-                  className={fieldClass}
+                  className={`${fieldClass} pr-10`}
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute top-1/2 right-3 -translate-y-1/2 text-neutral-400 transition-colors hover:text-neutral-600"
+                >
+                  {showPassword ? (
+                    <Eye className="size-4" />
+                  ) : (
+                    <EyeOff className="size-4" />
+                  )}
+                </button>
               </div>
             </div>
 
@@ -100,6 +117,8 @@ const LoginPage = () => {
                 <Checkbox
                   id="remember"
                   name="remember"
+                  checked={rememberMe}
+                  onCheckedChange={setRememberMe}
                   className="rounded-[2px]"
                 />
                 Remember me
