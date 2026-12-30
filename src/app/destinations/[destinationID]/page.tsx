@@ -7,6 +7,8 @@ import EditDestinationdialog from "@/components/editDestinationdialog";
 import { IDestination } from "@/types/destinationsType";
 import DeleteDestinationDialog from "@/components/deleteDestinationDialog";
 import BookingSection from "@/components/Booking";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
 
 const formatDate = (value: string) => {
   const date = new Date(`${value}T00:00:00Z`);
@@ -30,8 +32,19 @@ const DetailDestinationPage = async ({
 }) => {
   const { destinationID } = await params;
 
+  const jwtToken = await auth.api.getToken({
+    headers: await headers(),
+  });
+
+  // console.log(jwtToken?.token);
+
   const res = await fetch(
     `http://localhost:6969/destinations/${destinationID}`,
+    {
+      headers: {
+        authorization: `Bearer ${jwtToken?.token}`,
+      },
+    },
   );
 
   if (!res.ok) {
